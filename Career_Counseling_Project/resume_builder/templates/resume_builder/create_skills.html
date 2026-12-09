@@ -1,0 +1,200 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- ADD THIS DEBUG SECTION -->
+{% if form.errors %}
+<div class="alert alert-danger">
+    <h5>Form Errors:</h5>
+    <ul>
+    {% for field, errors in form.errors.items %}
+        <li><strong>{{ field }}:</strong> {{ errors|join:", " }}</li>
+    {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+{% if form.non_field_errors %}
+<div class="alert alert-danger">
+    <h5>Non-field Errors:</h5>
+    <ul>
+    {% for error in form.non_field_errors %}
+        <li>{{ error }}</li>
+    {% endfor %}
+    </ul>
+</div>
+{% endif %}
+<!-- END DEBUG SECTION -->
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <!-- Progress Bar -->
+            <div class="progress mb-4" style="height: 8px;">
+                <div class="progress-bar" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Step 4: Skills & Achievements</h4>
+                    <small>Final step - showcase your skills and accomplishments</small>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="mb-4">
+                                    <h5>Technical Skills</h5>
+                                    <div class="mb-3">
+                                        <label class="form-label">List your skills (one per line or comma separated)</label>
+                                        {{ form.skills }}
+                                        <small class="form-text text-muted">Example: Python, Django, JavaScript, HTML/CSS, SQL, Git, React, AWS</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="mb-4">
+    <h5>Projects</h5>
+    
+    <!-- Project 1 -->
+    <div class="project-entry border p-3 mb-3 rounded">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="mb-3">
+                    <label class="form-label">Platform</label>
+                    <select class="form-control" name="project_platform_1">
+                        <option value="github">GitHub</option>
+                        <option value="gitlab">GitLab</option>
+                        <option value="live">Live Demo</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="mb-3">
+                    <label class="form-label">Project URL</label>
+                    <input type="url" class="form-control" name="project_url_1" placeholder="https://github.com/username/repo">
+                </div>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" name="project_description_1" rows="2" placeholder="Brief description of the project"></textarea>
+        </div>
+    </div>
+    
+    <!-- Add more projects button -->
+    <button type="button" class="btn btn-outline-primary btn-sm">
+        <i class="fas fa-plus"></i> Add Another Project
+    </button>
+</div>
+                        
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="mb-4">
+                                    <h5>Certifications & Achievements</h5>
+                                    <div class="mb-3">
+                                        <label class="form-label">List your certifications, awards, or achievements</label>
+                                        {{ form.certifications }}
+                                        <small class="form-text text-muted">Example: AWS Certified Developer, Google IT Support Professional, Hackathon Winner 2023</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-info">
+                            <i class="fas fa-lightbulb"></i> <strong>Tip:</strong> Be specific and use action words. Quantify your achievements when possible.
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="{% url 'resume_builder:resume_experience' resume_id=resume.id %}" class="btn btn-secondary">← Back</a>
+                            <button type="submit" class="btn btn-success">Complete Resume 🎉</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control {
+        border-radius: 6px;
+        padding: 12px;
+        border: 1px solid #ddd;
+        resize: vertical;
+    }
+    
+    textarea.form-control {
+        min-height: 120px;
+    }
+    
+    .form-control:focus {
+        border-color: #28a745;
+        box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.2);
+    }
+    
+    h5 {
+        color: #28a745;
+        border-bottom: 2px solid #28a745;
+        padding-bottom: 8px;
+        margin-bottom: 20px;
+    }
+    
+    .progress-bar {
+        background-color: #28a745;
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Auto-resize textareas
+    const textareas = document.querySelectorAll('textarea');
+    textareas.forEach(textarea => {
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+        
+        // Trigger initial resize
+        textarea.dispatchEvent(new Event('input'));
+    });
+    
+    // Add character counters
+    const skillsTextarea = document.getElementById('id_skills');
+    const projectsTextarea = document.getElementById('id_projects');
+    const certsTextarea = document.getElementById('id_certifications');
+    
+    function createCounter(textarea, maxChars = 1000) {
+        const counter = document.createElement('div');
+        counter.className = 'form-text text-end';
+        counter.innerHTML = `<span class="char-count">0</span>/${maxChars} characters`;
+        
+        textarea.parentNode.appendChild(counter);
+        
+        textarea.addEventListener('input', function() {
+            const count = this.value.length;
+            counter.querySelector('.char-count').textContent = count;
+            
+            if (count > maxChars) {
+                counter.classList.add('text-danger');
+            } else {
+                counter.classList.remove('text-danger');
+            }
+        });
+        
+        // Initial count
+        textarea.dispatchEvent(new Event('input'));
+    }
+    
+    if (skillsTextarea) createCounter(skillsTextarea);
+    if (projectsTextarea) createCounter(projectsTextarea);
+    if (certsTextarea) createCounter(certsTextarea);
+});
+</script>
+{% endblock %}

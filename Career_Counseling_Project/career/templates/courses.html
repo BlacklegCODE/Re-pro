@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="hero text-center py-5 bg-dark text-white">
+  <div class="container">
+    <h1 class="display-5 fw-bold">Explore Free Courses by Domain</h1>
+    <p class="lead">Handpicked open learning resources to help you grow in your chosen tech path.</p>
+  </div>
+</div>
+
+<div class="container py-5">
+
+  <!-- 🔍 Search + Filter Section -->
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4">
+    <div class="mb-3 mb-md-0">
+      <select id="domainFilter" class="form-select">
+        <option value="all">All Domains</option>
+        {% for domain_name, _ in domains.items %}
+          <option value="{{ domain_name|slugify }}">{{ domain_name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="input-group w-50">
+      <input type="text" id="searchBox" class="form-control" placeholder="Search for a course...">
+      <span class="input-group-text"><i class="fas fa-search"></i></span>
+    </div>
+  </div>
+  <!-- 🔹 Dynamic Courses Container -->
+  <div id="coursesContainer" class="d-flex flex-wrap gap-3"></div>
+  <!-- 🕓 Recently Viewed -->
+  <div class="recent-section mb-5">
+    <h3 class="mb-3"><i class="fas fa-history me-2"></i> Recently Viewed</h3>
+    <div id="recentCourses" class="d-flex flex-wrap gap-3"></div>
+  </div>
+
+
+
+</div>
+
+<script>
+  // 🌐 Search Filter
+  async function fetchCourses() {
+  const query = searchBox.value;
+  const domain = domainFilter.value;
+
+  const res = await fetch(`/search_courses/?q=${query}&domain=${domain}`);
+  const data = await res.json();
+
+  const container = document.getElementById('coursesContainer');
+  container.innerHTML = data.courses.map(course => `
+    <div class="card course-card p-3" style="width:18rem;" data-title="${course.title.toLowerCase()}" data-domain="${domain}">
+      ${course.image ? `<img src="${course.image}" class="card-img-top mb-2" alt="${course.title}">` : ''}
+      <h5 class="card-title">${course.title}</h5>
+      <p class="card-text">${course.description}</p>
+      <a href="${course.link}" target="_blank" class="btn btn-sm btn-primary visit-btn" data-course="${course.title}" data-domain="${domain}">Visit</a>
+    </div>
+  `).join('');
+
+  // Reattach recently viewed listeners
+  document.querySelectorAll('.visit-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      const title = e.target.dataset.course;
+      const domain = e.target.dataset.domain;
+      const link = e.target.href;
+      saveToRecent(title, domain, link);
+    });
+  });
+}
+
+searchBox.addEventListener('input', fetchCourses);
+domainFilter.addEventListener('change', fetchCourses);
+
+document.addEventListener('DOMContentLoaded', fetchCourses);
+
+// Bind events
+searchBox.addEventListener('input', fetchCourses);
+domainFilter.addEventListener('change', fetchCourses);
+
+// Initial fetch
+document.addEventListener('DOMContentLoaded', fetchCourses);
+
+  // 🕓 Recently Viewed
+  const recentContainer = document.getElementById('recentCourses');
+
+  function saveToRecent(title, domain, link) {
+    let recent = JSON.parse(localStorage.getItem('recentCourses') || '[]');
+    recent = recent.filter(c => c.title !== title);
+    recent.unshift({ title, domain, link });
+    if (recent.length > 5) recent.pop();
+    localStorage.setItem('recentCourses', JSON.stringify(recent));
+    renderRecent();
+  }
+
+  function renderRecent() {
+    let recent = JSON.parse(localStorage.getItem('recentCourses') || '[]');
+    recentContainer.innerHTML = recent.map(c =>
+      `<div class="card shadow-sm p-3" style="width:18rem;">
+         <h6 class="fw-bold mb-1">${c.title}</h6>
+         <p class="small text-muted mb-2">${c.domain}</p>
+         <a href="${c.link}" target="_blank" class="btn btn-sm btn-outline-primary">Visit Again</a>
+       </div>`
+    ).join('');
+  }
+
+  document.querySelectorAll('.visit-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      const title = e.target.dataset.course;
+      const domain = e.target.dataset.domain;
+      const link = e.target.href;
+      saveToRecent(title, domain, link);
+    });
+  });
+
+  document.addEventListener('DOMContentLoaded', renderRecent);
+</script>
+
+<style>
+  .hero {
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  }
+  .domain-section h2 {
+    border-left: 5px solid #007bff;
+    padding-left: 10px;
+  }
+  .course-card {
+    transition: transform 0.2s ease-in-out;
+  }
+  .course-card:hover {
+    transform: translateY(-5px);
+  }
+  .recent-section .card {
+    min-width: 220px;
+    background: #f8f9fa;
+  }
+</style>
+{% endblock %}
