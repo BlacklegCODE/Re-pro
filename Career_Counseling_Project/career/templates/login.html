@@ -7,7 +7,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Login | Career Counseling</title>
 
-    <!-- Instant Theme Loader -->
     <script>
         (function () {
             const savedTheme = localStorage.getItem("cc-theme") || "dark";
@@ -25,29 +24,23 @@
         :root,
         [data-bs-theme="dark"] {
             --bg-canvas: #090d16;
-            --bg-overlay-top: rgba(9, 13, 22, 0.82);
-            --bg-overlay-bottom: rgba(9, 13, 22, 0.94);
-            --grid-line: rgba(255, 255, 255, 0.03);
-            --bg-img: url("{% static 'images/dark.jpg' %}");
-            --bg-card: rgba(15, 23, 42, 0.86);
-            --bg-input: rgba(10, 15, 28, 0.92);
+            --grid-line: rgba(255, 255, 255, 0.04);
+            --bg-card: #0f172a;
+            --bg-input: #0a0f1c;
             --border-card: rgba(255, 255, 255, 0.14);
-            --border-input: rgba(255, 255, 255, 0.16);
+            --border-input: rgba(255, 255, 255, 0.18);
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
-            --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+            --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
         }
 
         [data-bs-theme="light"] {
-            --bg-canvas: #f8fafc;
-            --bg-overlay-top: rgba(248, 250, 252, 0.90);
-            --bg-overlay-bottom: rgba(241, 245, 249, 0.96);
-            --grid-line: rgba(15, 23, 42, 0.045);
-            --bg-img: url("{% static 'images/background.jpg' %}");
-            --bg-card: rgba(255, 255, 255, 0.94);
-            --bg-input: #ffffff;
-            --border-card: #e2e8f0;
-            --border-input: #cbd5e1;
+            --bg-canvas: #f1f5f9;
+            --grid-line: rgba(15, 23, 42, 0.05);
+            --bg-card: #ffffff;
+            --bg-input: #f8fafc;
+            --border-card: #cbd5e1;
+            --border-input: #94a3b8;
             --text-primary: #0f172a;
             --text-secondary: #475569;
             --card-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
@@ -57,25 +50,16 @@
             font-family: "Inter", sans-serif;
             background-color: var(--bg-canvas);
             background-image:
-                linear-gradient(to bottom, var(--bg-overlay-top), var(--bg-overlay-bottom)),
                 linear-gradient(var(--grid-line) 1px, transparent 1px),
-                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
-                var(--bg-img);
-            background-size: auto, 44px 44px, 44px 44px, cover;
-            background-position: center;
-            background-attachment: fixed;
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 40px 40px;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--text-primary);
             padding: 2rem 1rem;
-            transition: background-color 0.25s ease, color 0.25s ease;
-        }
-
-        @keyframes cardEntrance {
-            from { opacity: 0; transform: translateY(16px) scale(0.99); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+            margin: 0;
         }
 
         .theme-fab {
@@ -92,31 +76,23 @@
             place-items: center;
             cursor: pointer;
             z-index: 100;
-            transition: border-color 0.18s ease, color 0.18s ease;
-        }
-
-        .theme-fab:hover {
-            border-color: #6366f1;
-            color: #6366f1;
         }
 
         .auth-card {
             width: 100%;
             max-width: 420px;
             background: var(--bg-card);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--border-card);
             border-radius: 14px;
             padding: 2.25rem 2rem;
             box-shadow: var(--card-shadow);
-            animation: cardEntrance 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            position: relative;
+            z-index: 10;
         }
 
         .auth-title {
             font-family: "Plus Jakarta Sans", sans-serif;
             font-weight: 700;
-            letter-spacing: -0.025em;
             color: var(--text-primary);
         }
 
@@ -142,4 +118,151 @@
             border-radius: 8px;
             color: var(--text-primary);
             padding: 0.68rem 2.6rem 0.68rem 0.9rem;
-            transition: border-color 0
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .form-control:focus {
+            background-color: var(--bg-input);
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+            color: var(--text-primary);
+        }
+
+        .input-icon, .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 0.9rem;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .toggle-password {
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-weight: 600;
+            padding: 0.65rem;
+        }
+
+        .btn-google {
+            background: var(--bg-input);
+            border: 1px solid var(--border-input);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-weight: 500;
+            padding: 0.62rem;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            margin: 1.25rem 0;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid var(--border-card);
+        }
+
+        .divider:not(:empty)::before { margin-right: .75em; }
+        .divider:not(:empty)::after { margin-left: .75em; }
+    </style>
+</head>
+<body>
+    <button type="button" class="theme-fab" id="authThemeToggle" aria-label="Toggle Theme">
+        <i class="fas fa-sun" id="authThemeIcon"></i>
+    </button>
+
+    <div class="auth-card">
+        <div class="text-center mb-4">
+            <div class="brand-badge">
+                <i class="fas fa-compass"></i>
+            </div>
+            <h3 class="auth-title mb-1">Welcome Back</h3>
+            <p class="text-secondary small mb-0">Sign in to continue your career roadmap</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-warning py-2 small text-center border-0" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+
+            <div class="mb-3 position-relative">
+                <input type="text" class="form-control" name="username" id="loginEmail" placeholder="Username or Email" required>
+                <i class="fas fa-envelope input-icon"></i>
+            </div>
+
+            <div class="mb-3 position-relative">
+                <input type="password" class="form-control" name="password" id="loginPassword" placeholder="Password" required>
+                <i class="fas fa-eye toggle-password" id="toggleIcon" onclick="togglePassword('loginPassword', this)"></i>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4 small">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="remember" id="rememberMe">
+                    <label class="form-check-label text-secondary" for="rememberMe">Remember Me</label>
+                </div>
+                <a href="{% url 'account_reset_password' %}" class="text-decoration-none" style="color: #818cf8;">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Log In</button>
+
+            <div class="divider">OR CONTINUE WITH</div>
+
+            <div class="d-grid">
+                <a href="{% provider_login_url 'google' %}" class="btn btn-google">
+                    <i class="fab fa-google me-2 text-danger"></i> Log In with Google
+                </a>
+            </div>
+
+            <p class="text-center text-secondary small mt-4 mb-0">
+                Don't have an account? <a href="{% url 'signup' %}" class="fw-semibold text-decoration-none" style="color: #818cf8;">Sign up</a>
+            </p>
+        </form>
+    </div>
+
+    <script>
+        function togglePassword(id, icon) {
+            const input = document.getElementById(id);
+            const isPassword = input.type === "password";
+            input.type = isPassword ? "text" : "password";
+            icon.classList.toggle("fa-eye", !isPassword);
+            icon.classList.toggle("fa-eye-slash", isPassword);
+        }
+
+        const authToggle = document.getElementById("authThemeToggle");
+        const authIcon = document.getElementById("authThemeIcon");
+
+        function syncAuthIcon(t) {
+            authIcon.classList.remove("fa-sun", "fa-moon");
+            authIcon.classList.add(t === "dark" ? "fa-sun" : "fa-moon");
+        }
+
+        syncAuthIcon(document.documentElement.getAttribute("data-bs-theme") || "dark");
+
+        authToggle.addEventListener("click", () => {
+            const next = document.documentElement.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-bs-theme", next);
+            localStorage.setItem("cc-theme", next);
+            syncAuthIcon(next);
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
