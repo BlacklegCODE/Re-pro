@@ -279,5 +279,24 @@
         })();
     </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- After <body> -->
+<button class="theme-fab" id="authThemeToggle" aria-label="Toggle Theme">
+    <i class="fas fa-sun" id="authThemeIcon"></i>
+</button>
+
+<!-- Inside <script> before </body> -->
+const authToggle = document.getElementById("authThemeToggle");
+const authIcon = document.getElementById("authThemeIcon");
+function syncAuthIcon(t) {
+    authIcon.classList.remove("fa-sun", "fa-moon");
+    authIcon.classList.add(t === "dark" ? "fa-sun" : "fa-moon");
+}
+syncAuthIcon(document.documentElement.getAttribute("data-bs-theme") || "dark");
+authToggle.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-bs-theme", next);
+    localStorage.setItem("cc-theme", next);
+    syncAuthIcon(next);
+});
 </body>
 </html>
