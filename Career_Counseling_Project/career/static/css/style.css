@@ -1,15 +1,47 @@
-/* ================== Base & Typography ================== */
-:root {
+/* ================== Theme Variables (Night & Day) ================== */
+:root,
+[data-bs-theme="dark"] {
     --bg-canvas: #090d16;
-    --bg-card: rgba(15, 23, 42, 0.82);
-    --bg-card-hover: rgba(23, 33, 56, 0.94);
+    --bg-overlay-top: rgba(9, 13, 22, 0.84);
+    --bg-overlay-bottom: rgba(9, 13, 22, 0.94);
+    --grid-line: rgba(255, 255, 255, 0.03);
+    --bg-image-url: url("/static/images/dark.jpg");
+
+    --bg-card: rgba(15, 23, 42, 0.84);
+    --bg-card-hover: rgba(23, 33, 56, 0.96);
+    --bg-input: rgba(10, 15, 28, 0.92);
+    --bg-modal: #0f172a;
+
     --border-subtle: rgba(255, 255, 255, 0.11);
     --border-sharp: rgba(255, 255, 255, 0.18);
     --border-accent: rgba(99, 102, 241, 0.65);
+
     --text-primary: #f8fafc;
     --text-secondary: #94a3b8;
     --accent-primary: #6366f1;
-    --accent-secondary: #8b5cf6;
+    --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+[data-bs-theme="light"] {
+    --bg-canvas: #f8fafc;
+    --bg-overlay-top: rgba(248, 250, 252, 0.90);
+    --bg-overlay-bottom: rgba(241, 245, 249, 0.96);
+    --grid-line: rgba(15, 23, 42, 0.045);
+    --bg-image-url: url("/static/images/background.jpg");
+
+    --bg-card: rgba(255, 255, 255, 0.92);
+    --bg-card-hover: #ffffff;
+    --bg-input: #ffffff;
+    --bg-modal: #ffffff;
+
+    --border-subtle: #e2e8f0;
+    --border-sharp: #cbd5e1;
+    --border-accent: #4f46e5;
+
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent-primary: #4f46e5;
+    --card-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
 }
 
 * {
@@ -21,12 +53,11 @@
 body.app-shell, body {
     font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--bg-canvas);
-    /* Crisp minimal grid + subtle dark texture (zero blurry spots) */
     background-image:
-        linear-gradient(to bottom, rgba(9, 13, 22, 0.84), rgba(9, 13, 22, 0.94)),
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        url("/static/images/dark.jpg");
+        linear-gradient(to bottom, var(--bg-overlay-top), var(--bg-overlay-bottom)),
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+        var(--bg-image-url);
     background-size: auto, 44px 44px, 44px 44px, cover;
     background-position: center;
     background-attachment: fixed;
@@ -34,12 +65,17 @@ body.app-shell, body {
     min-height: 100vh;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 h1, h2, h3, h4, h5, h6 {
     font-family: "Plus Jakarta Sans", sans-serif;
     color: var(--text-primary);
     letter-spacing: -0.025em;
+}
+
+.text-secondary {
+    color: var(--text-secondary) !important;
 }
 
 /* ================== Crisp Cards & Staggered Entrance ================== */
@@ -73,7 +109,7 @@ h1, h2, h3, h4, h5, h6 {
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--border-subtle) !important;
     border-radius: 12px !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    box-shadow: var(--card-shadow);
     color: var(--text-primary);
     transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
                 border-color 0.22s ease,
@@ -85,13 +121,12 @@ h1, h2, h3, h4, h5, h6 {
     transform: translateY(-4px);
     background: var(--bg-card-hover) !important;
     border-color: var(--border-accent) !important;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
 }
 
 .glass-alert {
-    background: rgba(15, 23, 42, 0.92);
+    background: var(--bg-card);
     border: 1px solid var(--border-sharp);
-    color: #f8fafc;
+    color: var(--text-primary);
     border-radius: 10px;
 }
 
@@ -101,12 +136,12 @@ textarea,
 select,
 .form-control,
 .form-select {
-    background-color: rgba(10, 15, 28, 0.9) !important;
-    color: #f8fafc !important;
+    background-color: var(--bg-input) !important;
+    color: var(--text-primary) !important;
     border: 1px solid var(--border-sharp) !important;
     border-radius: 8px !important;
     padding: 0.65rem 0.9rem;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
 }
 
 input:focus,
@@ -115,12 +150,12 @@ select:focus,
 .form-control:focus,
 .form-select:focus {
     border-color: var(--accent-primary) !important;
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22) !important;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2) !important;
     outline: none;
 }
 
 label, .form-label {
-    color: #cbd5e1;
+    color: var(--text-secondary);
     font-weight: 500;
     font-size: 0.88rem;
     margin-bottom: 0.35rem;
@@ -131,6 +166,7 @@ label, .form-label {
     background: linear-gradient(135deg, #4f46e5, #6366f1) !important;
     border: 1px solid rgba(255, 255, 255, 0.15) !important;
     border-radius: 8px !important;
+    color: #ffffff !important;
     font-weight: 600;
     padding: 0.6rem 1.25rem;
     transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
@@ -139,7 +175,7 @@ label, .form-label {
 .btn-primary:hover {
     transform: translateY(-1px);
     filter: brightness(1.08);
-    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.38);
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
 }
 
 /* ================== Dashboard Feature Cards ================== */
@@ -155,7 +191,7 @@ label, .form-label {
     display: grid;
     place-items: center;
     font-size: 1.15rem;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--border-subtle);
     transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -171,7 +207,22 @@ label, .form-label {
     transform: translateX(4px);
 }
 
-/* ================== Compatibility Helpers (Existing Templates) ================== */
+/* Light-mode adjustment for dashboard card links */
+[data-bs-theme="light"] .feature-card .stretched-link {
+    color: #0f172a !important;
+}
+
+[data-bs-theme="light"] .btn-outline-light {
+    color: #334155;
+    border-color: #cbd5e1;
+}
+
+[data-bs-theme="light"] .btn-outline-light:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+/* ================== Compatibility Helpers ================== */
 .logo {
     width: 84px;
     height: auto;
@@ -194,7 +245,7 @@ label, .form-label {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     border-radius: 14px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    box-shadow: var(--card-shadow);
     padding: 2.5rem;
 }
 
@@ -229,7 +280,7 @@ label, .form-label {
     background: var(--bg-card);
     font-size: 1.02rem;
     font-weight: 600;
-    color: #f8fafc;
+    color: var(--text-primary);
     text-transform: capitalize;
     transition: transform 0.2s ease, border-color 0.2s ease;
 }
