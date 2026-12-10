@@ -1,123 +1,208 @@
 {% extends "base.html" %}
 
+{% block title %}Dashboard | Career Counseling{% endblock %}
+
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h1 class="mt-4">Dashboard</h1>
-    <span style="color: #ffffff; text-shadow: 1px 1px 3px #000000; font-weight: 600;">
-        Logged in as: <strong>{{ request.user.username }}</strong>
-    </span>
-</div>
+<div class="container-fluid px-0">
+    <!-- Top Welcome Banner -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 pb-3 border-bottom border-secondary border-opacity-25 animate-rise">
+        <div>
+            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-2 py-1 mb-2" style="font-size: 0.75rem; letter-spacing: 0.04em;">
+                WORKSPACE OVERVIEW
+            </span>
+            <h1 class="h2 fw-bold mb-1">
+                Welcome back, {{ request.user.full_name|default:request.user.username }}
+            </h1>
+            <p class="text-secondary mb-0 small">
+                Explore your career path, run skill assessments, and build job-ready resumes.
+            </p>
+        </div>
 
-<ol class="breadcrumb mb-4">
-    <li class="breadcrumb-item active" style="color: #ffffff; text-shadow: 1px 1px 3px #000000; font-weight: 600;">
-        Welcome back, <strong>{{ request.user.full_name }}</strong>
-    </li>
-</ol>
-<!-- First Row (3 Cards) -->
-<div class="row">
-    <!-- Profile Card -->
-    <div class="col-xl-4 col-md-6 mb-4">
-        <div class="card bg-info text-white h-100">
-            <div class="card-body">
-                <i class="fas fa-user-circle fa-2x me-2"></i> Profile
+        <div class="d-flex align-items-center gap-2">
+            <a href="{% url 'interest_questions' %}" class="btn btn-primary btn-sm px-3 py-2">
+                <i class="fas fa-sparkles me-1"></i> Quick Assessment
+            </a>
+        </div>
+    </div>
+
+    <!-- Feature Grid -->
+    <div class="row g-3 g-lg-4">
+        <!-- Profile Card -->
+        <div class="col-xl-4 col-md-6 animate-rise delay-1">
+            <div class="card feature-card h-100 p-3">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="icon-badge" style="background: rgba(56, 189, 248, 0.12); color: #38bdf8;">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <span class="text-secondary small">Account</span>
+                        </div>
+                        <h5 class="fw-bold mb-1">Your Profile</h5>
+                        <p class="text-secondary small mb-3">
+                            Manage your academic details, skills, and career preferences.
+                        </p>
+                    </div>
+                    <div class="pt-2 border-top border-secondary border-opacity-25 d-flex align-items-center justify-content-between">
+                        <a class="small fw-semibold text-light text-decoration-none stretched-link" href="{% url 'profile' %}">
+                            Go to Profile
+                        </a>
+                        <i class="fas fa-arrow-right small text-secondary card-arrow"></i>
+                    </div>
+                </div>
             </div>
-            <div class="card-footer d-flex align-items-center justify-content-between">
-                <a class="small text-white stretched-link" href="{% url 'profile' %}" target="_blank">Go to Profile</a>
-                <div class="small text-white"><i class="fas fa-arrow-right"></i></div>
+        </div>
+
+        <!-- Interest Test Card -->
+        <div class="col-xl-4 col-md-6 animate-rise delay-2">
+            <div class="card feature-card h-100 p-3">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="icon-badge" style="background: rgba(99, 102, 241, 0.15); color: #818cf8;">
+                                <i class="fas fa-compass"></i>
+                            </div>
+                            <span class="text-secondary small">Discovery</span>
+                        </div>
+                        <h5 class="fw-bold mb-1">Find Domain of Interest</h5>
+                        <p class="text-secondary small mb-3">
+                            Answer AI-driven interest questions to uncover matching tech domains.
+                        </p>
+                    </div>
+                    <div class="pt-2 border-top border-secondary border-opacity-25 d-flex align-items-center justify-content-between">
+                        <a class="small fw-semibold text-light text-decoration-none stretched-link" href="{% url 'interest_questions' %}">
+                            Start Interest Test
+                        </a>
+                        <i class="fas fa-arrow-right small text-secondary card-arrow"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Domain Test Card -->
+        <div class="col-xl-4 col-md-6 animate-rise delay-3">
+            <div class="card feature-card h-100 p-3">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="icon-badge" style="background: rgba(245, 158, 11, 0.14); color: #fbbf24;">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <span class="text-secondary small">Evaluation</span>
+                        </div>
+                        <h5 class="fw-bold mb-1">Domain Skill Test</h5>
+                        <p class="text-secondary small mb-3">
+                            Benchmark your technical readiness across 25 specialized domains.
+                        </p>
+                    </div>
+                    <div class="pt-2 border-top border-secondary border-opacity-25 d-flex align-items-center justify-content-between">
+                        <a class="small fw-semibold text-light text-decoration-none stretched-link" href="{% url 'domains' %}">
+                            Take Domain Test
+                        </a>
+                        <i class="fas fa-arrow-right small text-secondary card-arrow"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resume Builder Card -->
+        <div class="col-xl-4 col-md-6 animate-rise delay-4">
+            <div class="card feature-card h-100 p-3">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="icon-badge" style="background: rgba(168, 85, 247, 0.14); color: #c084fc;">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <span class="text-secondary small">Templates</span>
+                        </div>
+                        <h5 class="fw-bold mb-1">Resume Builder</h5>
+                        <p class="text-secondary small mb-3">
+                            Generate clean, structured resumes tailored to your target role.
+                        </p>
+                    </div>
+                    <div class="pt-2 border-top border-secondary border-opacity-25 d-flex align-items-center justify-content-between">
+                        <a class="small fw-semibold text-light text-decoration-none stretched-link" href="{% url 'resume_builder:resume_list' %}">
+                            Build Your Resume
+                        </a>
+                        <i class="fas fa-arrow-right small text-secondary card-arrow"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Career Chatbot Card -->
+        <div class="col-xl-4 col-md-6 animate-rise delay-5">
+            <div class="card feature-card h-100 p-3">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="icon-badge" style="background: rgba(236, 72, 153, 0.14); color: #f472b6;">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <span class="text-secondary small">AI Assistant</span>
+                        </div>
+                        <h5 class="fw-bold mb-1">Career Chatbot</h5>
+                        <p class="text-secondary small mb-3">
+                            Ask questions about career paths, required skills, and role transitions.
+                        </p>
+                    </div>
+                    <div class="pt-2 border-top border-secondary border-opacity-25 d-flex align-items-center justify-content-between">
+                        <a class="small fw-semibold text-light text-decoration-none stretched-link" href="{% url 'chatbot_page' %}">
+                            Chat Now
+                        </a>
+                        <i class="fas fa-arrow-right small text-secondary card-arrow"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Roadmap Card -->
+        <div class="col-xl-4 col-md-6 animate-rise delay-6">
+            <div class="card feature-card h-100 p-3">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="icon-badge" style="background: rgba(16, 185, 129, 0.14); color: #34d399;">
+                                <i class="fas fa-route"></i>
+                            </div>
+                            <span class="text-secondary small">Step-by-Step</span>
+                        </div>
+                        <h5 class="fw-bold mb-1">Learning Roadmap</h5>
+                        <p class="text-secondary small mb-3">
+                            Follow structured milestones, tools, and topics for your chosen field.
+                        </p>
+                    </div>
+                    <div class="pt-2 border-top border-secondary border-opacity-25 d-flex align-items-center justify-content-between">
+                        <a class="small fw-semibold text-light text-decoration-none stretched-link" href="{% url 'roadmap' %}">
+                            View Roadmap
+                        </a>
+                        <i class="fas fa-arrow-right small text-secondary card-arrow"></i>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Interest Test Card -->
-    <div class="col-xl-4 col-md-6 mb-4">
-        <div class="card bg-primary text-white h-100">
-            <div class="card-body">
-                <i class="fas fa-search fa-2x me-2"></i> Find Domain of Interest
-            </div>
-            <div class="card-footer d-flex align-items-center justify-content-between">
-                <a class="small text-white stretched-link" href="{% url 'interest_questions' %}" target="_blank">Start Test</a>
-                <div class="small text-white"><i class="fas fa-arrow-right"></i></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Domain Test Card -->
-    <div class="col-xl-4 col-md-6 mb-4">
-        <div class="card bg-warning text-white h-100">
-            <div class="card-body">
-                <i class="fas fa-brain fa-2x me-2"></i> Domain Test
-            </div>
-            <div class="card-footer d-flex align-items-center justify-content-between">
-                <a class="small text-white stretched-link" href="{% url 'domains' %}" target="_blank">Take Domain Test</a>
-                <div class="small text-white"><i class="fas fa-arrow-right"></i></div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Second Row (3 Cards) -->
-<div class="row">
-    <!-- Resume Builder Card -->
-    <div class="col-xl-4 col-md-6 mb-4">
-        <div class="card bg-info text-white h-100">
-            <div class="card-body">
-                <i class="fas fa-file-alt fa-2x me-2"></i> Resume Builder
-            </div>
-            <div class="card-footer d-flex align-items-center justify-content-between">
-                <a class="small text-white stretched-link" href="{% url 'resume_builder:resume_list' %}">Build Your Resume</a>
-                <div class="small text-white"><i class="fas fa-arrow-right"></i></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Career Chatbot Card -->
-    <div class="col-xl-4 col-md-6 mb-4">
-        <div class="card bg-secondary text-white h-100">
-            <div class="card-body">
-                <i class="fas fa-robot fa-2x me-2"></i> Career Chatbot
-            </div>
-            <div class="card-footer d-flex align-items-center justify-content-between">
-                <a class="small text-white stretched-link" href="{% url 'chatbot_page' %}" target="_blank">Chat Now</a>
-                <div class="small text-white"><i class="fas fa-arrow-right"></i></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Roadmap Card -->
-    <div class="col-xl-4 col-md-6 mb-4">
-        <div class="card bg-success text-white h-100">
-            <div class="card-body">
-                <i class="fas fa-route fa-2x me-2"></i> Roadmap
-            </div>
-            <div class="card-footer d-flex align-items-center justify-content-between">
-                <a class="small text-white stretched-link" href="{% url 'roadmap' %}" target="_blank">View Roadmap</a>
-                <div class="small text-white"><i class="fas fa-arrow-right"></i></div>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-    <!-- Contact Button -->
-    <div class="text-center mt-5">
-        <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#contactModal">
-            Contact Support
+    <!-- Support Footer -->
+    <div class="d-flex justify-content-center mt-5 pt-2">
+        <button class="btn btn-outline-light btn-sm px-3 py-2 opacity-75" data-bs-toggle="modal" data-bs-target="#contactModal">
+            <i class="fas fa-life-ring me-2"></i>Need Help? Contact Support
         </button>
     </div>
 
     <!-- Contact Modal -->
     <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content rounded-4 shadow"
-                 style="background-color: var(--bs-body-bg); color: var(--bs-body-color);">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="contactModalLabel">Need Help?</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="modal-content border border-secondary border-opacity-25" style="background: #0f172a; color: #f8fafc; border-radius: 14px;">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <h5 class="modal-title fw-bold" id="contactModalLabel">Need Help?</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body text-center">
-                    <p>If you're experiencing any issues, feel free to contact us:</p>
+                <div class="modal-body text-center py-4">
+                    <p class="text-secondary mb-3">If you're experiencing any issues, feel free to contact us:</p>
                     <a href="mailto:noreplycareercounseling@gmail.com" class="btn btn-primary">
-                        Email Support
+                        <i class="fas fa-envelope me-2"></i>Email Support
                     </a>
                 </div>
             </div>
