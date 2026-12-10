@@ -3,6 +3,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const closeBtn = document.getElementById("sidebarClose");
     const backdrop = document.getElementById("sidebarBackdrop");
     const navLinks = document.querySelectorAll(".sidebar-nav .nav-link");
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
 
     function isMobile() {
         return window.innerWidth < 992;
@@ -20,16 +22,28 @@ document.addEventListener("DOMContentLoaded", function () {
         document.body.classList.remove("sidebar-mobile-open");
     }
 
-    if (toggleBtn) {
-        toggleBtn.addEventListener("click", toggleSidebar);
+    if (toggleBtn) toggleBtn.addEventListener("click", toggleSidebar);
+    if (closeBtn) closeBtn.addEventListener("click", closeMobileSidebar);
+    if (backdrop) backdrop.addEventListener("click", closeMobileSidebar);
+
+    // Day / Night Mode Switcher
+    function syncThemeIcon(theme) {
+        if (!themeIcon) return;
+        themeIcon.classList.remove("fa-sun", "fa-moon");
+        themeIcon.classList.add(theme === "dark" ? "fa-sun" : "fa-moon");
     }
 
-    if (closeBtn) {
-        closeBtn.addEventListener("click", closeMobileSidebar);
-    }
+    const currentTheme = document.documentElement.getAttribute("data-bs-theme") || "dark";
+    syncThemeIcon(currentTheme);
 
-    if (backdrop) {
-        backdrop.addEventListener("click", closeMobileSidebar);
+    if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+            const active = document.documentElement.getAttribute("data-bs-theme");
+            const next = active === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-bs-theme", next);
+            localStorage.setItem("cc-theme", next);
+            syncThemeIcon(next);
+        });
     }
 
     // Highlight active route cleanly
@@ -41,9 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         link.addEventListener("click", () => {
-            if (isMobile()) {
-                closeMobileSidebar();
-            }
+            if (isMobile()) closeMobileSidebar();
         });
     });
 });
