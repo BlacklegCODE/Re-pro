@@ -1,148 +1,81 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <title>Career Counseling</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Career Counseling{% endblock %}</title>
 
-    <!-- Bootstrap & FontAwesome -->
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3 & FontAwesome -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Custom Styles -->
-    <style>
-        :root {
-            --light-bg: #e7f1fc;
-            --dark-bg: #0f0f0f;
-            --light-text: #1a1a1a;
-            --dark-text: #eaeaea;
-        }
+    <!-- Custom Global & Sidebar CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sidebar.css' %}">
 
-        [data-theme="light"] {
-            --bg: var(--light-bg);
-            --text: var(--light-text);
-        }
-
-        [data-theme="dark"] {
-            --bg: var(--dark-bg);
-            --text: var(--dark-text);
-        }
-
-        html, body {
-            height: 100%;
-            margin: 0;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            color: var(--text);
-            transition: all 0.3s ease;
-        }
-
-        .sidebar {
-            position: fixed;
-            top: 0;
-            left: -250px;
-            width: 250px;
-            height: 100%;
-            background: #1e1e1e;
-            padding-top: 60px;
-            transition: left 0.3s ease;
-            z-index: 1050;
-        }
-
-        .sidebar.active {
-            left: 0;
-        }
-
-        .main-content {
-            transition: margin-left 0.3s ease;
-            padding: 1rem;
-        }
-
-        .main-content.sidebar-active {
-            margin-left: 250px;
-        }
-
-        #menuToggle, #themeToggle {
-            position: fixed;
-            top: 1rem;
-            font-size: 1.5rem;
-            cursor: pointer;
-            z-index: 1100;
-            color: var(--text);
-        }
-
-        #menuToggle { left: 1rem; }
-        #themeToggle { right: 1rem; }
-
-        header.header-logo {
-            margin-top: 3rem;
-        }
-    </style>
-     {% block extra_css %}{% endblock %}
+    {% block extra_css %}{% endblock %}
 </head>
-<body>
+<body class="app-shell">
 
-<!-- Sidebar toggle icons -->
-<i class="fas fa-bars" id="menuToggle"></i>
+    <!-- Mobile Backdrop Overlay -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
+    <!-- Sidebar -->
+    {% include "sidebar.html" %}
 
-<!-- Sidebar -->
-{% include "sidebar.html" %}
+    <!-- App Wrapper -->
+    <div class="app-wrapper" id="mainContent">
+        <!-- Top Navigation Bar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="icon-btn" id="menuToggle" aria-label="Toggle Navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <a href="{% url 'dashboard' %}" class="brand-title text-decoration-none">
+                    <span class="brand-dot"></span>
+                    <span>Career Counseling</span>
+                </a>
+            </div>
 
-<!-- Header -->
-<header class="header-logo py-3 text-center">
-    <h1 class="text-white">Career Counseling</h1>
-</header>
+            <div class="topbar-right">
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'profile' %}" class="user-pill text-decoration-none">
+                        <i class="fas fa-user-circle"></i>
+                        <span>{{ request.user.username }}</span>
+                    </a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-sm btn-outline-light rounded-pill px-3">Login</a>
+                {% endif %}
+            </div>
+        </header>
 
-<!-- Main Content -->
-<main class="main-content" id="mainContent">
-    {% block content %}{% endblock %}
-</main>
+        <!-- Main Content Area -->
+        <main class="main-content container-fluid py-4 px-3 px-md-4">
+            {% if messages %}
+                <div class="messages-container mb-3">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show glass-alert" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
 
-<!-- Scripts -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-<script>
-    // Sidebar toggle
-    const menuToggle = document.getElementById('menuToggle');
-    const sidebar = document.getElementById('sidebar');
-    const mainContent = document.getElementById('mainContent');
+            {% block content %}{% endblock %}
+        </main>
+    </div>
 
-    if (menuToggle && sidebar && mainContent) {
-        menuToggle.addEventListener('click', () => {
-            sidebar.classList.toggle('active');
-            mainContent.classList.toggle('sidebar-active');
-        });
-    }
-
-    // Theme toggle
-   // const themeToggle = document.getElementById('themeToggle');
-   // const htmlTag = document.documentElement;
-
-    //if (themeToggle) {
-      //  themeToggle.addEventListener('click', () => {
-        //    const isDark = htmlTag.getAttribute('data-theme') === 'dark';
-          //  htmlTag.setAttribute('data-theme', isDark ? 'light' : 'dark');
-            //themeToggle.classList.toggle('fa-moon', isDark);
-            //themeToggle.classList.toggle('fa-sun', !isDark);
-        //});
-    //}
-</script>
-<script>
-    const bgImages = [
-        "{% static 'images/ChatGPT.png' %}",
-        "{% static 'images/ChatGPT1.png' %}",
-
-        
-    ];
-
-    const randomIndex = Math.floor(Math.random() * bgImages.length);
-    const selectedImage = bgImages[randomIndex];
-
-    document.body.style.backgroundImage = `url('${selectedImage}')`;
-</script>
-{% block extra_js %}{% endblock %}
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="{% static 'js/sidebar.js' %}"></script>
+    {% block extra_js %}{% endblock %}
 </body>
 </html>
