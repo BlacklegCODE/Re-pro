@@ -1,62 +1,92 @@
-<div class="sidebar" id="sidebar">
-    <ul class="nav flex-column px-3">
+{% load static %}
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <a href="{% url 'dashboard' %}" class="sidebar-brand">
+            <div class="brand-icon">
+                <i class="fas fa-compass"></i>
+            </div>
+            <div>
+                <div class="brand-name">CareerPath</div>
+                <div class="brand-sub">AI Guidance Suite</div>
+            </div>
+        </a>
+        <button class="icon-btn d-lg-none" id="sidebarClose" aria-label="Close Menu">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
 
+    <div class="sidebar-section-label">MENU</div>
+    <ul class="nav flex-column sidebar-nav">
         <li class="nav-item">
             <a href="{% url 'dashboard' %}" class="nav-link" data-link>
-                <i class="fas fa-home me-2"></i> Dashboard
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
             </a>
         </li>
 
         <li class="nav-item">
             <a href="{% url 'profile' %}" class="nav-link" data-link>
-                <i class="fas fa-user me-2"></i> Profile
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
             </a>
         </li>
 
         <li class="nav-item">
             <a href="{% url 'assessment' %}" class="nav-link" data-link>
-                <i class="fas fa-question-circle me-2"></i> Assessment
+                <i class="fas fa-question-circle"></i>
+                <span>Assessment</span>
             </a>
+        </li>
 
         <li class="nav-item">
-            <a class="nav-link" href="{% url 'domain_result_history' %}">
-               <i class="fas fa-list-check me-2"></i> Results
-             </a>
+            <a href="{% url 'domain_result_history' %}" class="nav-link" data-link>
+                <i class="fas fa-list-check"></i>
+                <span>Results</span>
+            </a>
         </li>
 
         <li class="nav-item">
             <a href="{% url 'roadmap' %}" class="nav-link" data-link>
-                <i class="fas fa-map me-2"></i> Roadmap
+                <i class="fas fa-map"></i>
+                <span>Roadmap</span>
             </a>
         </li>
 
         <li class="nav-item">
-            <a class="nav-link" href="{% url 'resume_builder:resume_list' %}" data-link>
-                <i class="fas fa-file-alt"></i> Resume Builder
+            <a href="{% url 'resume_builder:resume_list' %}" class="nav-link" data-link>
+                <i class="fas fa-file-alt"></i>
+                <span>Resume Builder</span>
             </a>
         </li>
-        
+
         <li class="nav-item">
             <a href="{% url 'courses' %}" class="nav-link" data-link>
-                <i class="fas fa-book-open me-2"></i> Courses
+                <i class="fas fa-book-open"></i>
+                <span>Courses</span>
             </a>
         </li>
+
         {% if request.user.is_authenticated %}
         <li class="nav-item">
             <a href="{% url 'jobs_page' %}" class="nav-link" data-link>
-                <i class="fas fa-briefcase me-2"></i> Jobs
+                <i class="fas fa-briefcase"></i>
+                <span>Jobs</span>
             </a>
         </li>
         {% endif %}
+
         <li class="nav-item">
             <a href="{% url 'progress' %}" class="nav-link" data-link>
-                <i class="fas fa-tasks me-2"></i> Progress
-            </a>
-        </li>
-        <li class="nav-item mt-2">
-            <a href="{% url 'logout' %}" class="nav-link text-danger">
-                <i class="fas fa-sign-out-alt me-2"></i> Logout
+                <i class="fas fa-tasks"></i>
+                <span>Progress</span>
             </a>
         </li>
     </ul>
-</div>
+
+    <div class="sidebar-footer">
+        <a href="{% url 'logout' %}" class="nav-link logout-link">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+</aside>
