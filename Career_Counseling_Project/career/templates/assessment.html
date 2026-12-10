@@ -1,29 +1,81 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block title %}Assessments | Career Counseling{% endblock %}
+
 {% block content %}
-<div class="container py-5">
-  <h2 class="text-center mb-5">Choose Your Test</h2>
-  <div class="row justify-content-center">
-
-    <!-- Interest-based test box -->
-    <div class="col-md-5 mb-4">
-      <div class="card shadow-sm p-4 h-100">
-        <h4 class="mb-3">Find Your Domain of Interest</h4>
-        <p>Unsure where to begin? Take a test based on your preferences and get matched with domains that fit you best.</p>
-        <a href="{% url 'interest_questions' %}" class="btn btn-primary mt-3">Start Interest Test</a>
-      </div>
+<div class="container-fluid px-0">
+    <!-- Header -->
+    <div class="mb-4 pb-3 border-bottom border-secondary border-opacity-25 animate-rise">
+        <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-2 py-1 mb-2" style="font-size: 0.75rem; letter-spacing: 0.04em;">
+            CAREER DIAGNOSTICS
+        </span>
+        <h1 class="h2 fw-bold mb-1">Choose Your Assessment</h1>
+        <p class="text-secondary small mb-0">Discover which domain matches your interests or benchmark your technical readiness in a specific field.</p>
     </div>
 
-    <!-- Domain-specific test box -->
-    <div class="col-md-5 mb-4">
-      <div class="card shadow-sm p-4 h-100">
-        <h4 class="mb-3">Test a Domain You Already Have in Mind</h4>
-        <p>Already have a domain in mind? Take a test to measure your knowledge in that specific area.</p>
-        <a href="{% url 'domain_list' %}" class="btn btn-success mt-3">Select a Domain</a>
-      </div>
-    </div>
+    <div class="row g-4 mt-1">
+        <!-- Interest-based test box -->
+        <div class="col-lg-6 animate-rise delay-1">
+            <div class="card feature-card h-100 p-4">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="icon-badge" style="background: rgba(99, 102, 241, 0.14); color: #818cf8;">
+                                <i class="fas fa-compass"></i>
+                            </div>
+                            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25">Recommended First</span>
+                        </div>
+                        <h4 class="fw-bold mb-2">Find Your Domain of Interest</h4>
+                        <p class="text-secondary small mb-3">
+                            Unsure where to begin? Answer behavioral and problem-solving preference questions to get matched with the top tech domains suited to your strengths.
+                        </p>
+                        <ul class="list-unstyled small text-secondary mb-4">
+                            <li class="mb-1"><i class="fas fa-check text-primary me-2"></i>ML-powered interest classification</li>
+                            <li class="mb-1"><i class="fas fa-check text-primary me-2"></i>Instant top domain recommendations</li>
+                            <li><i class="fas fa-check text-primary me-2"></i>Direct links to matching roadmaps & jobs</li>
+                        </ul>
+                    </div>
 
-  </div>
+                    <div class="pt-3 border-top border-secondary border-opacity-25">
+                        <a href="{% url 'interest_questions' %}" class="btn btn-primary w-100">
+                            <i class="fas fa-play me-2"></i>Start Interest Test
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Domain-specific test box -->
+        <div class="col-lg-6 animate-rise delay-2">
+            <div class="card feature-card h-100 p-4">
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="icon-badge" style="background: rgba(16, 185, 129, 0.14); color: #34d399;">
+                                <i class="fas fa-code-branch"></i>
+                            </div>
+                            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25">25 Domains</span>
+                        </div>
+                        <h4 class="fw-bold mb-2">Test a Domain You Have in Mind</h4>
+                        <p class="text-secondary small mb-3">
+                            Already targeting AI/ML, Data Science, Full-Stack Web, DevOps, or Cybersecurity? Take a domain-specific skill evaluation to measure your current readiness.
+                        </p>
+                        <ul class="list-unstyled small text-secondary mb-4">
+                            <li class="mb-1"><i class="fas fa-check text-success me-2"></i>Domain-specific technical questions</li>
+                            <li class="mb-1"><i class="fas fa-check text-success me-2"></i>Detailed score breakdown & history tracking</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Identifies skill gaps before interviews</li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-3 border-top border-secondary border-opacity-25">
+                        <a href="{% url 'domain_list' %}" class="btn btn-outline-light w-100 fw-semibold">
+                            <i class="fas fa-th-large me-2"></i>Select a Domain
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 {% endblock %}
